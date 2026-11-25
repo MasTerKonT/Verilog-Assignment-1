@@ -6,5 +6,7 @@ module partial_products (
 );
 
     // Your code goes here.  DO NOT change anything that is already given! Otherwise, you will not be able to pass the tests!
+    assign p1 = A & {3{B[0]}};
+    assign p2 = A & {3{B[1]}};
 
 endmodule
