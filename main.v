@@ -17,12 +17,12 @@ module main(A, B, op, Result, Zero, Neg);
     and and2 (sub, op_not1, op[0]);
 
     multiplier m1(.A(A), .B(B), .p1(p1), .p2_shifted(p2_shifted));
-    five_bit_2x1_mux mux_x(.In_1({2'b0, p1}), .In_0({2'b0, A}), .Select(sel_mul), .Out(X));
-    five_bit_2x1_mux mux_y(.In_1({p2_shifted}), .In_0({3'b0, B}), .Select(sel_mul), .Out(Y));
+    five_bit_2x1_mux mux_x(.In_1({2'b00, p1}), .In_0({2'b00, A}), .Select(sel_mul), .Out(X));
+    five_bit_2x1_mux mux_y(.In_1({p2_shifted}), .In_0({3'b000, B}), .Select(sel_mul), .Out(Y));
 
     five_bit_addsub as1(.A(X), .B(Y), .M(op[0]), .S(S), .Cout());
 
-    five_bit_2x1_mux mux_max(.In_1({3'b0, B}), .In_0({2'b0, A}), .Select(S[4]), .Out(max_out));
+    five_bit_2x1_mux mux_max(.In_1({3'b000, B}), .In_0({2'b00, A}), .Select(S[4]), .Out(max_out));
     five_bit_4x1_mux mux_out(.In_3(max_out), .In_2(S), .In_1(S), .In_0(S), .Select(op), .Out(Result));
 
     nor nor1 (Zero, Result[0], Result[1], Result[2], Result[3], Result[4]);
